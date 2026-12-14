@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 import AdminLogin from "./components/AdminLogin";
 import AdminPanel from "./components/AdminPanel";
 import Home from "./pages/Home";
@@ -22,10 +23,20 @@ export default function App() {
   );
 
   const [products, setProducts] = useState(() => {
-    const saved = localStorage.getItem("ramdev_products_v2");
+    const saved = localStorage.getItem("ramdev_products_v4");
     if (saved) {
       const parsed = JSON.parse(saved);
-      if (parsed.length > 0) return parsed;
+      if (parsed.length > 0) {
+        const savedMap = new Map(parsed.map((item) => [item.id, item]));
+        const syncedDefaults = PRODUCTS.map((p) => ({
+          ...p,
+          inStock: savedMap.has(p.id) ? savedMap.get(p.id).inStock : true,
+        }));
+        const customAdded = parsed.filter(
+          (item) => !PRODUCTS.some((p) => p.id === item.id)
+        );
+        return [...syncedDefaults, ...customAdded];
+      }
     }
     return PRODUCTS.map((p) => ({ ...p, inStock: true }));
   });
@@ -36,7 +47,7 @@ export default function App() {
   });
 
   useEffect(() => {
-    localStorage.setItem("ramdev_products_v2", JSON.stringify(products));
+    localStorage.setItem("ramdev_products_v4", JSON.stringify(products));
   }, [products]);
 
   useEffect(() => {
@@ -120,7 +131,7 @@ export default function App() {
 
   return (
     <div className="relative flex min-h-screen flex-col overflow-x-hidden bg-gradient-to-br from-[#EDF7F0] via-[#F7FBF7] to-[#E6F3E8] bg-fixed text-slate-900 selection:bg-[#1A4D2E] selection:text-white">
-      {/* Global Ambient Glow Orbs (Matches Home Page Atmosphere Everywhere) */}
+      {/* Global Ambient Glow Orbs */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed -top-32 -left-32 z-0 h-[480px] w-[480px] rounded-full bg-[#CBEAD6]/55 blur-3xl"
@@ -162,7 +173,7 @@ export default function App() {
 
       <main
         className={`relative z-10 flex-1 transition-all duration-300 ease-out ${
-          visible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
+          visible ? "opacity-100" : "translate-y-2 opacity-0"
         }`}
       >
         {activePage === "Home" && (
@@ -206,32 +217,7 @@ export default function App() {
         </svg>
       </a>
 
-      {/* Seamless Translucent Footer */}
-      <footer className="relative z-10 border-t border-[#DCECE0]/80 bg-white/50 py-8 backdrop-blur-xs">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-xs text-slate-600 sm:flex-row sm:px-6 lg:px-8">
-          <div>
-            <p className="font-serif text-sm font-bold text-[#1A4D2E]">
-              {SHOP_INFO.name} ({SHOP_INFO.shortName})
-            </p>
-            <p className="mt-0.5 text-slate-600">
-              {SHOP_INFO.address} • {SHOP_INFO.timings}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-5">
-            {["Home", "About", "Products", "Services", "Contact"].map((link) => (
-              <button
-                key={link}
-                type="button"
-                onClick={() => navigateTo(link)}
-                className="font-semibold transition hover:text-[#1A4D2E]"
-              >
-                {link}
-              </button>
-            ))}
-          </div>
-        </div>
-      </footer>
+      <Footer onNavigate={navigateTo} />
     </div>
   );
 }

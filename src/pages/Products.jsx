@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { CATEGORIES, AUTHORIZED_BRANDS, SHOP_INFO } from "../data/rsdata";
+import ProductDetailsModal from "../components/ProductDetailsModal";
+import { CATEGORIES, AUTHORIZED_BRANDS } from "../data/rsdata";
 
 export default function Products({ products, onEnquireProduct }) {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedBrand, setSelectedBrand] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
-  const [quickViewItem, setQuickViewItem] = useState(null);
+  const [selectedProduct, setSelectedProduct] = useState(null);
 
   const filteredProducts = products.filter((item) => {
     const matchesCategory =
@@ -27,19 +28,38 @@ export default function Products({ products, onEnquireProduct }) {
 
   return (
     <div className="mx-auto max-w-7xl space-y-10 px-4 py-14 sm:px-6 lg:px-8">
+      <style>{`
+        @keyframes productsBtnShimmer {
+          0% { transform: translateX(-130%) skewX(-20deg); }
+          60%, 100% { transform: translateX(250%) skewX(-20deg); }
+        }
+        .products-shimmer {
+          animation: productsBtnShimmer 3.4s ease-in-out infinite;
+        }
+      `}</style>
+
       {/* =========================================================
           EDITORIAL HEADER & FILTER CONTROLS
           ========================================================= */}
-      <div className="animate-reveal flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+      <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
         <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#DCECE0] bg-white px-4 py-1.5 shadow-2xs">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-[#4CAF50]" />
+          <div
+            style={{ animationDelay: "40ms" }}
+            className="animate-reveal inline-flex items-center gap-2.5 rounded-full border border-[#DCECE0] bg-white/95 px-4 py-1.5 shadow-2xs backdrop-blur-xs"
+          >
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4CAF50] opacity-75" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#2E7D32]" />
+            </span>
             <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#1A4D2E]">
               Complete Showroom Catalog ({products.length} Items)
             </span>
           </div>
 
-          <h1 className="mt-5 font-serif text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+          <h1
+            style={{ animationDelay: "120ms" }}
+            className="animate-reveal mt-5 font-serif text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl"
+          >
             <span className="text-[#1A4D2E]">Plywood, </span>
             <span className="text-[#D4962A]">Laminates & </span>
             <span className="text-[#1A4D2E]">
@@ -49,30 +69,36 @@ export default function Products({ products, onEnquireProduct }) {
 
           <div className="animate-draw-line mt-4 h-1 w-40 rounded-full bg-gradient-to-r from-[#1A4D2E] via-[#1A4D2E] to-[#D4962A]" />
 
-          <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
+          <p
+            style={{ animationDelay: "200ms" }}
+            className="animate-reveal mt-4 text-sm leading-relaxed text-slate-600 sm:text-base"
+          >
             Filter by category or authorized brand. Click{" "}
-            <strong className="font-semibold text-[#1A4D2E]">Quick View</strong>{" "}
-            for full details or{" "}
+            <strong className="font-semibold text-[#1A4D2E]">Details</strong>{" "}
+            for full technical specs or{" "}
             <strong className="font-semibold text-[#1A4D2E]">Enquire Now</strong>{" "}
             for instant rates.
           </p>
         </div>
 
-                {/* Search & Brand Filter Bar */}
-        <div className="flex flex-col gap-2.5 rounded-2xl border border-[#DCECE0] bg-white/90 p-2.5 shadow-2xs backdrop-blur-xs sm:flex-row sm:items-center">
+        {/* Search & Brand Filter Bar */}
+        <div
+          style={{ animationDelay: "180ms" }}
+          className="animate-reveal flex flex-col gap-2.5 rounded-2xl border border-[#DCECE0] bg-white/95 p-2.5 shadow-2xs backdrop-blur-xs transition-shadow duration-300 hover:shadow-md sm:flex-row sm:items-center"
+        >
           <div className="relative flex-1">
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search plywood, Hettich, locks..."
-              className="h-11 w-full rounded-xl border border-[#DCECE0] bg-[#F6FBF7] pr-9 pl-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#1A4D2E] focus:bg-white focus:outline-none sm:w-64"
+              className="h-11 w-full rounded-xl border border-[#DCECE0] bg-[#F6FBF7] pr-9 pl-4 text-sm text-slate-900 placeholder:text-slate-400 transition-all duration-200 focus:border-[#1A4D2E] focus:bg-white focus:ring-4 focus:ring-[#1A4D2E]/10 focus:outline-none sm:w-64"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
-                className="absolute top-1/2 right-3 -translate-y-1/2 text-sm font-bold text-slate-400 hover:text-slate-700"
+                className="absolute top-1/2 right-3 -translate-y-1/2 text-sm font-bold text-slate-400 transition hover:text-[#1A4D2E]"
               >
                 ×
               </button>
@@ -83,7 +109,7 @@ export default function Products({ products, onEnquireProduct }) {
             <select
               value={selectedBrand}
               onChange={(e) => setSelectedBrand(e.target.value)}
-              className="h-11 w-full cursor-pointer appearance-none rounded-xl border border-[#DCECE0] bg-[#F6FBF7] pr-10 pl-4 text-sm font-bold text-[#1A4D2E] focus:border-[#1A4D2E] focus:bg-white focus:outline-none sm:w-48"
+              className="h-11 w-full cursor-pointer appearance-none rounded-xl border border-[#DCECE0] bg-[#F6FBF7] pr-10 pl-4 text-sm font-bold text-[#1A4D2E] transition-all duration-200 focus:border-[#1A4D2E] focus:bg-white focus:ring-4 focus:ring-[#1A4D2E]/10 focus:outline-none sm:w-48"
             >
               <option value="All">All Brands ({AUTHORIZED_BRANDS.length})</option>
               {AUTHORIZED_BRANDS.map((brand) => (
@@ -108,11 +134,13 @@ export default function Products({ products, onEnquireProduct }) {
         </div>
       </div>
 
-
       {/* =========================================================
           CATEGORY PILLS WITH ITEM COUNTS
           ========================================================= */}
-      <div className="flex flex-wrap items-center gap-2">
+      <div
+        style={{ animationDelay: "240ms" }}
+        className="animate-reveal flex flex-wrap items-center gap-2"
+      >
         {CATEGORIES.map((cat) => {
           const active = selectedCategory === cat;
           return (
@@ -120,15 +148,15 @@ export default function Products({ products, onEnquireProduct }) {
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition-all duration-200 ${
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition-all duration-300 active:scale-95 ${
                 active
-                  ? "bg-[#1A4D2E] text-white shadow-sm"
-                  : "border border-[#DCECE0] bg-white/90 text-slate-700 hover:border-[#1A4D2E] hover:text-[#1A4D2E]"
+                  ? "-translate-y-0.5 bg-[#1A4D2E] text-white shadow-md shadow-[#1A4D2E]/20"
+                  : "border border-[#DCECE0] bg-white/95 text-slate-700 hover:-translate-y-0.5 hover:border-[#1A4D2E] hover:text-[#1A4D2E] hover:shadow-xs"
               }`}
             >
               <span>{cat}</span>
               <span
-                className={`rounded-full px-1.5 py-0.5 text-[10px] ${
+                className={`rounded-full px-1.5 py-0.5 text-[10px] transition-colors ${
                   active
                     ? "bg-white/20 text-white"
                     : "bg-[#E8F5EC] text-[#1A4D2E]"
@@ -145,7 +173,7 @@ export default function Products({ products, onEnquireProduct }) {
           PRODUCT GRID
           ========================================================= */}
       {filteredProducts.length === 0 ? (
-        <div className="rounded-3xl border border-[#DCECE0] bg-white/90 p-14 text-center shadow-2xs backdrop-blur-xs">
+        <div className="animate-reveal rounded-3xl border border-[#DCECE0] bg-white/95 p-14 text-center shadow-2xs backdrop-blur-xs">
           <p className="font-serif text-xl font-bold text-[#1A4D2E]">
             No matching products found
           </p>
@@ -159,9 +187,13 @@ export default function Products({ products, onEnquireProduct }) {
               setSelectedBrand("All");
               setSearchQuery("");
             }}
-            className="mt-5 rounded-full bg-[#1A4D2E] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-[#D4962A]"
+            className="group relative mt-6 inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-[#1A4D2E] px-7 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-md shadow-[#1A4D2E]/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg active:scale-95"
           >
-            Reset All Filters
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 -translate-x-full bg-gradient-to-r from-[#D4962A] to-[#C4861E] transition-transform duration-300 ease-out group-hover:translate-x-0"
+            />
+            <span className="relative z-10">Reset All Filters</span>
           </button>
         </div>
       ) : (
@@ -177,24 +209,27 @@ export default function Products({ products, onEnquireProduct }) {
               <div
                 key={item.id}
                 style={{ animationDelay: `${(idx % 6) * 70}ms` }}
-                className="animate-reveal group flex flex-col justify-between overflow-hidden rounded-3xl border border-[#DCECE0] bg-white/95 shadow-2xs backdrop-blur-xs transition-all duration-300 hover:-translate-y-1.5 hover:border-[#1A4D2E]/35 hover:shadow-xl"
+                className="animate-reveal group/card relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#DCECE0] bg-white/95 shadow-2xs backdrop-blur-xs transition-all duration-300 hover:-translate-y-2 hover:border-[#1A4D2E]/40 hover:shadow-[0_22px_50px_-15px_rgba(26,77,46,0.2)]"
               >
+                {/* Top Gradient Accent Bar */}
+                <span className="absolute top-0 left-0 z-20 h-1 w-0 bg-gradient-to-r from-[#1A4D2E] to-[#D4962A] transition-all duration-500 group-hover/card:w-full" />
+
                 <div>
                   {/* Image Header */}
                   <div
-                    onClick={() => setQuickViewItem(item)}
+                    onClick={() => setSelectedProduct(item)}
                     className="relative h-52 w-full cursor-pointer overflow-hidden bg-[#E5F2E8]"
                   >
                     <img
                       src={item.image}
                       alt={item.name}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover/card:scale-110"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/45 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent" />
 
                     {/* Top Left Brand Badge */}
-                    <span className="absolute top-3.5 left-3.5 rounded-full bg-[#1A4D2E]/90 px-3.5 py-1 text-[11px] font-bold tracking-wide text-white backdrop-blur-xs">
+                    <span className="absolute top-3.5 left-3.5 rounded-full bg-[#1A4D2E]/90 px-3.5 py-1 text-[11px] font-bold tracking-wide text-white shadow-2xs backdrop-blur-xs">
                       {item.brand}
                     </span>
 
@@ -208,33 +243,46 @@ export default function Products({ products, onEnquireProduct }) {
                     >
                       <span
                         className={`h-1.5 w-1.5 rounded-full ${
-                          available ? "bg-[#22C55E]" : "bg-slate-400"
+                          available
+                            ? "animate-pulse bg-[#22C55E]"
+                            : "bg-slate-400"
                         }`}
                       />
                       {available ? "In Stock" : "On Order"}
                     </span>
 
                     {/* Bottom Left Unit Tag */}
-                    <span className="absolute bottom-3.5 left-3.5 rounded-full bg-white/95 px-3 py-0.5 text-[11px] font-bold text-slate-800">
+                    <span className="absolute bottom-3.5 left-3.5 rounded-full bg-white/95 px-3 py-0.5 text-[11px] font-bold text-slate-800 shadow-2xs">
                       Unit: {item.unit}
+                    </span>
+
+                    {/* Bottom Right Hover Quick-Inspect Pill */}
+                    <span className="absolute right-3.5 bottom-3.5 translate-y-2 rounded-full bg-[#1A4D2E]/95 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white opacity-0 shadow-sm backdrop-blur-xs transition-all duration-300 group-hover/card:translate-y-0 group-hover/card:opacity-100">
+                      Specs +
                     </span>
                   </div>
 
                   {/* Body */}
-                  <div className="p-6 pb-4">
-                    <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D4962A]">
+                  <div className="relative p-6 pb-4">
+                    {/* Soft Corner Glow on Hover */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-[#E8F5EC] opacity-0 blur-2xl transition-opacity duration-500 group-hover/card:opacity-100"
+                    />
+
+                    <span className="relative text-[11px] font-bold uppercase tracking-[0.16em] text-[#D4962A]">
                       {item.category}
                     </span>
-                    <h3 className="mt-1 font-serif text-xl font-bold leading-snug text-[#1A4D2E]">
+                    <h3 className="relative mt-1 font-serif text-xl font-bold leading-snug text-[#1A4D2E] transition-colors group-hover/card:text-[#123821]">
                       {item.name}
                     </h3>
 
                     {/* Spec Pills */}
-                    <div className="mt-3.5 flex flex-wrap gap-1.5">
+                    <div className="relative mt-3.5 flex flex-wrap gap-1.5">
                       {specTags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-lg border border-[#E3EFE6] bg-[#F5FAF6] px-2.5 py-1 text-[11px] font-medium text-slate-700"
+                          className="rounded-lg border border-[#E3EFE6] bg-[#F5FAF6] px-2.5 py-1 text-[11px] font-medium text-slate-700 transition-colors group-hover/card:border-[#DCECE0] group-hover/card:bg-white"
                         >
                           {tag}
                         </span>
@@ -243,23 +291,41 @@ export default function Products({ products, onEnquireProduct }) {
                   </div>
                 </div>
 
-                {/* Card Actions */}
+                {/* Luxury Card Action Buttons */}
                 <div className="flex items-center gap-2.5 px-6 pb-6 pt-2">
+                  {/* Secondary Architectural Sweep Button */}
                   <button
                     type="button"
-                    onClick={() => setQuickViewItem(item)}
-                    className="rounded-full border border-[#CBE0D1] bg-[#F5FAF6] px-4 py-2.5 text-xs font-bold text-[#1A4D2E] transition hover:border-[#1A4D2E] hover:bg-white"
+                    onClick={() => setSelectedProduct(item)}
+                    className="group/details relative overflow-hidden rounded-full border border-[#CBE0D1] bg-[#F5FAF6] px-4 py-2.5 text-xs font-bold text-[#1A4D2E] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1A4D2E] hover:text-white hover:shadow-sm active:scale-95"
                   >
-                    Details
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 translate-y-full bg-[#1A4D2E] transition-transform duration-300 ease-out group-hover/details:translate-y-0"
+                    />
+                    <span className="relative z-10">Details</span>
                   </button>
+
+                  {/* Primary Liquid-Sweep + Shimmer Button */}
                   <button
                     type="button"
                     onClick={() =>
                       onEnquireProduct(`${item.name} (${item.brand})`)
                     }
-                    className="flex-1 rounded-full bg-[#1A4D2E] py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-[#D4962A]"
+                    className="group/enquire relative flex flex-1 items-center justify-center gap-2 overflow-hidden rounded-full bg-[#1A4D2E] py-2.5 pr-3 pl-4 text-xs font-bold uppercase tracking-wider text-white shadow-sm shadow-[#1A4D2E]/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#D4962A]/30 active:scale-95"
                   >
-                    Enquire Now →
+                    <span
+                      aria-hidden="true"
+                      className="products-shimmer pointer-events-none absolute inset-y-0 left-0 z-10 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 -translate-x-full bg-gradient-to-r from-[#D4962A] to-[#C4861E] transition-transform duration-300 ease-out group-hover/enquire:translate-x-0"
+                    />
+                    <span className="relative z-10">Enquire Now</span>
+                    <span className="relative z-10 flex h-5 w-5 items-center justify-center rounded-full bg-white/15 text-[11px] transition-all duration-300 group-hover/enquire:translate-x-0.5 group-hover/enquire:bg-white group-hover/enquire:text-[#1A4D2E]">
+                      →
+                    </span>
                   </button>
                 </div>
               </div>
@@ -269,10 +335,15 @@ export default function Products({ products, onEnquireProduct }) {
       )}
 
       {/* =========================================================
-          INTERACTIVE AUTHORIZED BRANDS STRIP
+          INTERACTIVE AUTHORIZED BRANDS STRIP (TOGGLE ON SECOND TAP)
           ========================================================= */}
-      <div className="rounded-3xl border border-[#DCECE0] bg-white/90 p-7 shadow-2xs backdrop-blur-xs sm:p-9">
-        <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
+      <div className="relative overflow-hidden rounded-3xl border border-[#DCECE0] bg-white/95 p-7 shadow-2xs backdrop-blur-xs transition-all duration-300 hover:border-[#1A4D2E]/30 hover:shadow-lg sm:p-9">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-16 -bottom-16 h-52 w-52 rounded-full bg-[#E8F5EC]/70 blur-3xl"
+        />
+
+        <div className="relative z-10 flex flex-col items-center justify-between gap-3 sm:flex-row">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#D4962A]">
               Filter By Brand
@@ -285,112 +356,58 @@ export default function Products({ products, onEnquireProduct }) {
             <button
               type="button"
               onClick={() => setSelectedBrand("All")}
-              className="text-xs font-bold text-[#D4962A] hover:underline"
+              className="rounded-full border border-[#D4962A]/30 bg-[#FDF8EE] px-3.5 py-1.5 text-xs font-bold text-[#D4962A] transition hover:bg-[#D4962A] hover:text-white"
             >
               Show All Brands
             </button>
           )}
         </div>
 
-        <div className="mt-5 flex flex-wrap gap-2.5">
-          {AUTHORIZED_BRANDS.map((brand) => (
-            <button
-              key={brand}
-              type="button"
-              onClick={() => {
-                setSelectedBrand(brand);
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
-              className={`rounded-full border px-4 py-2 text-xs font-bold transition ${
-                selectedBrand === brand
-                  ? "border-[#1A4D2E] bg-[#1A4D2E] text-white shadow-sm"
-                  : "border-[#DCECE0] bg-[#F3FAF4] text-[#1A4D2E] hover:border-[#1A4D2E]"
-              }`}
-            >
-              {brand}
-            </button>
-          ))}
+        <div className="relative z-10 mt-5 flex flex-wrap gap-2.5">
+          {AUTHORIZED_BRANDS.map((brand) => {
+            const isSelected = selectedBrand === brand;
+            return (
+              <button
+                key={brand}
+                type="button"
+                onClick={() => {
+                  setSelectedBrand(isSelected ? "All" : brand);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+                title={
+                  isSelected
+                    ? "Tap again to show all products"
+                    : `Filter by ${brand}`
+                }
+                className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-bold transition-all duration-200 active:scale-95 ${
+                  isSelected
+                    ? "-translate-y-0.5 border-[#1A4D2E] bg-[#1A4D2E] text-white shadow-sm"
+                    : "border-[#DCECE0] bg-[#F3FAF4] text-[#1A4D2E] hover:-translate-y-0.5 hover:border-[#1A4D2E] hover:bg-white hover:shadow-xs"
+                }`}
+              >
+                {!isSelected && (
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#D4962A]" />
+                )}
+                <span>{brand}</span>
+                {isSelected && (
+                  <span aria-hidden="true" className="text-[11px] opacity-85">
+                    ×
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
       </div>
 
       {/* =========================================================
-          PRODUCT QUICK-VIEW MODAL
+          ANIMATED PRODUCT DETAILS MODAL
           ========================================================= */}
-      {quickViewItem && (
-        <div
-          onClick={() => setQuickViewItem(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-xs"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="animate-reveal relative w-full max-w-xl overflow-hidden rounded-3xl border border-[#DCECE0] bg-white shadow-2xl"
-          >
-            <button
-              type="button"
-              onClick={() => setQuickViewItem(null)}
-              aria-label="Close modal"
-              className="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-lg font-bold text-slate-700 shadow-sm hover:bg-[#1A4D2E] hover:text-white"
-            >
-              ×
-            </button>
-
-            <div className="h-60 w-full bg-[#E5F2E8]">
-              <img
-                src={quickViewItem.image}
-                alt={quickViewItem.name}
-                className="h-full w-full object-cover"
-              />
-            </div>
-
-            <div className="p-6 sm:p-8">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-[#1A4D2E] px-3 py-1 text-xs font-bold text-white">
-                  {quickViewItem.brand}
-                </span>
-                <span className="rounded-full bg-[#E8F5EC] px-3 py-1 text-xs font-bold text-[#1A4D2E]">
-                  {quickViewItem.category}
-                </span>
-                <span className="rounded-full border border-[#DCECE0] px-3 py-1 text-xs font-semibold text-slate-600">
-                  Unit: {quickViewItem.unit}
-                </span>
-              </div>
-
-              <h3 className="mt-4 font-serif text-2xl font-bold text-[#1A4D2E]">
-                {quickViewItem.name}
-              </h3>
-
-              <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-                {quickViewItem.spec}
-              </p>
-
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const label = `${quickViewItem.name} (${quickViewItem.brand})`;
-                    setQuickViewItem(null);
-                    onEnquireProduct(label);
-                  }}
-                  className="flex-1 rounded-full bg-[#1A4D2E] py-3 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-[#D4962A]"
-                >
-                  Request Rate Quote
-                </button>
-
-                <a
-                  href={`https://wa.me/${SHOP_INFO.whatsappNumber}?text=${encodeURIComponent(
-                    `Hello ${SHOP_INFO.name}, please share rates and availability for ${quickViewItem.name} (${quickViewItem.brand}).`
-                  )}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex-1 rounded-full bg-[#22C55E] py-3 text-center text-xs font-bold uppercase tracking-wider text-white transition hover:bg-emerald-600"
-                >
-                  Ask on WhatsApp
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      <ProductDetailsModal
+        product={selectedProduct}
+        onClose={() => setSelectedProduct(null)}
+        onEnquire={(subject) => onEnquireProduct(subject)}
+      />
     </div>
   );
 }

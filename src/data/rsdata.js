@@ -2,7 +2,7 @@ export const SHOP_INFO = {
   shortName: "RPH",
   name: "Ramdev Plywood & Hardware",
   tagline: "Styling Your Home",
-  whatsappNumber: "919800000000", // Replace with client or test WhatsApp number
+  whatsappNumber: "919800000000", // Replace with your showroom WhatsApp number
   address: "Main Market Road, Near Timber Market",
   timings: "Mon – Sun: 9:30 AM – 9:00 PM",
 };
@@ -41,7 +41,7 @@ export const PRODUCTS = [
     spec: "100% Waterproof • Termite & Borer Proof • IS:710 Certified",
     unit: "Sheets (8x4 ft)",
     image:
-      "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1516455590571-18256e5bb9ff?auto=format&fit=crop&w=900&q=85",
   },
   {
     id: 2,
@@ -51,7 +51,7 @@ export const PRODUCTS = [
     spec: "1mm Thickness • Scratch Resistant • 400+ Textures",
     unit: "Sheets (8x4 ft)",
     image:
-      "https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=85",
   },
   {
     id: 3,
@@ -61,7 +61,7 @@ export const PRODUCTS = [
     spec: "1.25mm Vitrified Finish • Anti-Fingerprint Surface",
     unit: "Sheets (8x4 ft)",
     image:
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85",
   },
   {
     id: 4,
@@ -71,7 +71,7 @@ export const PRODUCTS = [
     spec: "30mm / 35mm Thickness • High Screw Holding Capacity",
     unit: "Doors",
     image:
-      "https://images.unsplash.com/photo-1509644851169-2acc08aa25b5?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1509644851169-2acc08aa25b5?auto=format&fit=crop&w=900&q=85",
   },
   {
     id: 5,
@@ -81,7 +81,7 @@ export const PRODUCTS = [
     spec: "Smooth CNC Routing Surface • Uniform Density Board",
     unit: "Boards",
     image:
-      "https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&w=900&q=85",
   },
   {
     id: 6,
@@ -91,7 +91,7 @@ export const PRODUCTS = [
     spec: "0.8mm & 2mm Matching Shades • Strong Adhesion",
     unit: "Rolls (50m)",
     image:
-      "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=900&q=85",
   },
   {
     id: 7,
@@ -101,7 +101,7 @@ export const PRODUCTS = [
     spec: "German Engineering • 50,000+ Cycle Tested",
     unit: "Sets",
     image:
-      "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=85",
   },
   {
     id: 8,
@@ -111,7 +111,7 @@ export const PRODUCTS = [
     spec: "14-Pin High Security • Brass & SS Matte Finish",
     unit: "Pieces",
     image:
-      "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=900&q=85",
   },
   {
     id: 9,
@@ -121,7 +121,7 @@ export const PRODUCTS = [
     spec: "Rust-Proof Stainless Steel • Antique & Rose Gold Finish",
     unit: "Sets",
     image:
-      "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=85",
   },
   {
     id: 10,
@@ -131,7 +131,7 @@ export const PRODUCTS = [
     spec: "Corrosion Resistant • Complete 6-Piece Bathroom Set",
     unit: "Sets",
     image:
-      "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=85",
   },
   {
     id: 11,
@@ -141,6 +141,6 @@ export const PRODUCTS = [
     spec: "Ultra XL+ Technology • Multi-Bolt Protection",
     unit: "Pieces",
     image:
-      "https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?auto=format&fit=crop&w=900&q=85",
   },
 ];
