@@ -3,13 +3,13 @@ import { SHOP_INFO } from "../data/rsdata";
 export default function Services({ onNavigate }) {
   const services = [
     {
-      title: "Wholesale & Bulk Project Supply",
-      tag: "Builders & Contractors",
-      desc: "Complete supply of ISI-certified BWP plywood, flush doors, MDF boards, and adhesives for apartments, offices, and commercial sites.",
+      title: "Drawer Slides & Wardrobe Sliding Systems",
+      tag: "Carpenters & Modular Makers",
+      desc: "Complete supply of telescopic ball-bearing drawer slides, soft-close channels, wardrobe sliding fittings, and heavy-duty bed hydraulic lift systems.",
       points: [
-        "Direct wholesale rates on bulk sheets",
-        "Scheduled phase-wise site deliveries",
-        "Full manufacturer warranty documentation",
+        "Full-extension & soft-close drawer slides in all sizes",
+        "Smooth-glide wardrobe sliding tracks & roller fittings",
+        "Heavy-load gas-spring bed hydraulic lift mechanisms",
       ],
       icon: (
         <svg
@@ -26,13 +26,13 @@ export default function Services({ onNavigate }) {
       ),
     },
     {
-      title: "Laminate & Shade Selection Studio",
-      tag: "Architects & Designers",
-      desc: "Inspect live sample folders from Merino, Royale Touche, and Virgo with exact matching PVC edge-banding and adhesive pairings.",
+      title: "Architectural Door Kits & Mortise Handles",
+      tag: "Homeowners & Builders",
+      desc: "Solid brass door kits, designer mortise handles, tower bolts, aldrops, and high-security locks built for main entrances and interior doors.",
       points: [
-        "400+ glossy, matte & suede textures",
-        "Exact shade-matched lipping patti rolls",
-        "Sample swatches for client presentations",
+        "Complete solid brass door sets & heavy aldrops",
+        "Designer mortise handles & multi-pin lock bodies",
+        "Antique, satin, matte black & PVD finishes",
       ],
       icon: (
         <svg
@@ -49,13 +49,13 @@ export default function Services({ onNavigate }) {
       ),
     },
     {
-      title: "Modular Kitchen & Wardrobe Fittings",
-      tag: "Carpenters & Workshops",
-      desc: "Technical selection for Hettich soft-close hydraulic hinges, telescopic channels, Godrej wardrobe locks, and Europa main-door security.",
+      title: "Furniture Hardware, Casters & Carpenter Tools",
+      tag: "Workshops & Contractors",
+      desc: "Everyday furniture accessories and workshop essentials including swivel caster wheels, cabinet knobs, hinges, and precision carpenter tools.",
       points: [
-        "Complete kitchen & wardrobe hardware kits",
-        "Load-rated channels & 50,000-cycle hinges",
-        "14-pin mortise & digital lock solutions",
+        "Heavy-duty swivel & brake caster wheels for furniture",
+        "Designer drawer knobs, cabinet pulls & hinges",
+        "Cutting blades, drill bits & hand tools for site work",
       ],
       icon: (
         <svg
@@ -70,13 +70,13 @@ export default function Services({ onNavigate }) {
       ),
     },
     {
-      title: "Curtain & Bathware Finishing",
-      tag: "Homeowners",
-      desc: "Rust-proof SS 304 curtain rods, designer brackets, finials, and chrome-plated bathroom accessory sets for complete home styling.",
+      title: "Curtain Brackets & Bathware Finishing",
+      tag: "Interior Styling",
+      desc: "Rust-proof curtain brackets, rods, finials, and complete stainless-steel bathroom accessory fittings for modern residential and commercial spaces.",
       points: [
-        "Antique, rose-gold & matte SS finishes",
-        "Complete 6-piece bathroom accessory sets",
-        "Ready-to-install brackets & fittings",
+        "Heavy-gauge curtain brackets, supports & finials",
+        "Corrosion-resistant SS 304 towel rods & soap holders",
+        "Ready-to-mount sets with matching fasteners",
       ],
       icon: (
         <svg
@@ -93,21 +93,21 @@ export default function Services({ onNavigate }) {
     },
   ];
 
-  const steps = [
+  const standards = [
     {
-      step: "01",
-      title: "Share Your Material List",
-      desc: "Bring your carpenter BOQ or send your plywood, laminate, and hardware requirements via WhatsApp or our inquiry form.",
+      badge: "SMOOTH MOTION",
+      title: "Drawer Slides, Hydraulics & Sliding Tracks",
+      desc: "Precision-engineered telescopic channels, wardrobe sliding rollers, and hydraulic bed lifts tested for silent, heavy-load daily operation.",
     },
     {
-      step: "02",
-      title: "Grade & Shade Consultation",
-      desc: "We help finalize the right thickness, waterproof grade, matching edge bands, and branded fittings within your budget.",
+      badge: "SOLID BRASS",
+      title: "Mortise Handles & Main Door Hardware",
+      desc: "Heavy-duty brass door kits, mortise lock sets, aldrops, and tower bolts crafted for long-lasting security and rich architectural finish.",
     },
     {
-      step: "03",
-      title: "Careful Dispatch to Site",
-      desc: "Every sheet and hardware box is checked, packed with edge protection, and delivered promptly to your site.",
+      badge: "SS 304 GRADE",
+      title: "Curtain Brackets, Bathware & Utility Fittings",
+      desc: "Rust-resistant curtain hardware, bathroom accessories, caster wheels, knobs, and carpenter tools ready for immediate site dispatch.",
     },
   ];
 
@@ -144,7 +144,7 @@ export default function Services({ onNavigate }) {
           style={{ animationDelay: "120ms" }}
           className="animate-reveal mt-6 font-serif text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl"
         >
-          <span className="text-[#1A4D2E]">Material Guidance, </span>
+          <span className="text-[#1A4D2E]">Hardware Guidance, </span>
           <span className="text-[#D4962A]">Supply & </span>
           <span className="text-[#1A4D2E]">
             Site Delivery<span className="text-[#D4962A]">.</span>
@@ -159,8 +159,8 @@ export default function Services({ onNavigate }) {
         >
           At{" "}
           <strong className="font-bold text-[#1A4D2E]">{SHOP_INFO.name}</strong>
-          , we support homeowners, carpenters, and interior designers from
-          material selection to timely doorstep delivery.
+          , we supply architectural hardware, furniture fittings, locks,
+          bathware, and carpenter tools with fast doorstep delivery.
         </p>
       </div>
 
@@ -227,7 +227,7 @@ export default function Services({ onNavigate }) {
       </div>
 
       {/* =========================================================
-          3-STEP PROCESS SECTION
+          SHOWROOM QUALITY & STANDARDS SECTION
           ========================================================= */}
       <div className="relative overflow-hidden rounded-3xl border border-[#DCECE0] bg-white/95 p-8 shadow-2xs backdrop-blur-xs transition-all duration-300 hover:border-[#1A4D2E]/30 hover:shadow-lg sm:p-10">
         <div
@@ -237,24 +237,24 @@ export default function Services({ onNavigate }) {
 
         <div className="relative z-10 max-w-xl">
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#D4962A]">
-            Simple Ordering Process
+            Showroom Quality & Standards
           </p>
           <h2 className="mt-1.5 font-serif text-2xl font-bold text-[#1A4D2E] sm:text-3xl">
-            How We Fulfill Your Project
+            Built for Smooth Function & Lasting Durability
           </h2>
         </div>
 
         <div className="relative z-10 mt-8 grid gap-6 md:grid-cols-3">
-          {steps.map((item, idx) => (
+          {standards.map((item, idx) => (
             <div
-              key={item.step}
+              key={item.badge}
               style={{ animationDelay: `${idx * 100}ms` }}
               className="animate-reveal group/step relative overflow-hidden rounded-2xl border border-[#DCECE0] bg-[#F3FAF4]/90 p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#1A4D2E]/40 hover:bg-white hover:shadow-md"
             >
               <span className="absolute top-0 left-0 h-0.5 w-0 bg-gradient-to-r from-[#1A4D2E] to-[#D4962A] transition-all duration-500 group-hover/step:w-full" />
 
               <span className="inline-block rounded-full bg-[#1A4D2E] px-3.5 py-1 text-xs font-extrabold tracking-widest text-white transition-colors duration-300 group-hover/step:bg-[#D4962A]">
-                {item.step}
+                {item.badge}
               </span>
               <h3 className="mt-4 font-serif text-lg font-bold text-[#1A4D2E]">
                 {item.title}
@@ -281,11 +281,11 @@ export default function Services({ onNavigate }) {
             Fast Quotation Desk
           </p>
           <h3 className="mt-1 font-serif text-2xl font-bold text-[#1A4D2E] sm:text-3xl">
-            Have a Carpenter List or BOQ Ready?
+            Have a Hardware or Fittings List Ready?
           </h3>
           <p className="mt-1.5 text-sm text-slate-600">
-            Send us your material list for competitive wholesale or retail
-            pricing.
+            Send us your drawer slide, lock, and fitting requirements for
+            competitive wholesale or retail pricing.
           </p>
         </div>
 

@@ -8,6 +8,17 @@ export default function Products({ products, onEnquireProduct }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedProduct, setSelectedProduct] = useState(null);
 
+  const priorityFirst = ["Maskot Silver", "Onyx"];
+  const priorityLast = ["CenturyPly", "Royale Touche"];
+
+  const sortedBrands = [
+    ...priorityFirst.filter((b) => AUTHORIZED_BRANDS.includes(b)),
+    ...AUTHORIZED_BRANDS.filter(
+      (b) => !priorityFirst.includes(b) && !priorityLast.includes(b)
+    ),
+    ...priorityLast.filter((b) => AUTHORIZED_BRANDS.includes(b)),
+  ];
+
   const filteredProducts = products.filter((item) => {
     const matchesCategory =
       selectedCategory === "All" || item.category === selectedCategory;
@@ -24,6 +35,11 @@ export default function Products({ products, onEnquireProduct }) {
   const getCategoryCount = (cat) => {
     if (cat === "All") return products.length;
     return products.filter((p) => p.category === cat).length;
+  };
+
+  const getBrandCount = (brand) => {
+    if (brand === "All") return products.length;
+    return products.filter((p) => p.brand === brand).length;
   };
 
   return (
@@ -73,7 +89,7 @@ export default function Products({ products, onEnquireProduct }) {
             style={{ animationDelay: "200ms" }}
             className="animate-reveal mt-4 text-sm leading-relaxed text-slate-600 sm:text-base"
           >
-            Filter by category or authorized brand. Click{" "}
+            Filter by category or authorized brand partner. Click{" "}
             <strong className="font-semibold text-[#1A4D2E]">Details</strong>{" "}
             for full technical specs or{" "}
             <strong className="font-semibold text-[#1A4D2E]">Enquire Now</strong>{" "}
@@ -91,7 +107,7 @@ export default function Products({ products, onEnquireProduct }) {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search plywood, Hettich, locks..."
+              placeholder="Search slides, handles, locks, Onyx..."
               className="h-11 w-full rounded-xl border border-[#DCECE0] bg-[#F6FBF7] pr-9 pl-4 text-sm text-slate-900 placeholder:text-slate-400 transition-all duration-200 focus:border-[#1A4D2E] focus:bg-white focus:ring-4 focus:ring-[#1A4D2E]/10 focus:outline-none sm:w-64"
             />
             {searchQuery && (
@@ -109,12 +125,12 @@ export default function Products({ products, onEnquireProduct }) {
             <select
               value={selectedBrand}
               onChange={(e) => setSelectedBrand(e.target.value)}
-              className="h-11 w-full cursor-pointer appearance-none rounded-xl border border-[#DCECE0] bg-[#F6FBF7] pr-10 pl-4 text-sm font-bold text-[#1A4D2E] transition-all duration-200 focus:border-[#1A4D2E] focus:bg-white focus:ring-4 focus:ring-[#1A4D2E]/10 focus:outline-none sm:w-48"
+              className="h-11 w-full cursor-pointer appearance-none rounded-xl border border-[#DCECE0] bg-[#F6FBF7] pr-10 pl-4 text-sm font-bold text-[#1A4D2E] transition-all duration-200 focus:border-[#1A4D2E] focus:bg-white focus:ring-4 focus:ring-[#1A4D2E]/10 focus:outline-none sm:w-52"
             >
-              <option value="All">All Brands ({AUTHORIZED_BRANDS.length})</option>
-              {AUTHORIZED_BRANDS.map((brand) => (
+              <option value="All">All Brands ({sortedBrands.length})</option>
+              {sortedBrands.map((brand) => (
                 <option key={brand} value={brand}>
-                  {brand}
+                  {brand} ({getBrandCount(brand)})
                 </option>
               ))}
             </select>
@@ -349,7 +365,7 @@ export default function Products({ products, onEnquireProduct }) {
               Filter By Brand
             </p>
             <h2 className="mt-1 font-serif text-2xl font-bold text-[#1A4D2E]">
-              Authorized Brands We Stock
+              Authorized Brand Partners
             </h2>
           </div>
           {selectedBrand !== "All" && (
@@ -364,8 +380,9 @@ export default function Products({ products, onEnquireProduct }) {
         </div>
 
         <div className="relative z-10 mt-5 flex flex-wrap gap-2.5">
-          {AUTHORIZED_BRANDS.map((brand) => {
+          {sortedBrands.map((brand) => {
             const isSelected = selectedBrand === brand;
+            const count = getBrandCount(brand);
             return (
               <button
                 key={brand}
@@ -379,7 +396,7 @@ export default function Products({ products, onEnquireProduct }) {
                     ? "Tap again to show all products"
                     : `Filter by ${brand}`
                 }
-                className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-bold transition-all duration-200 active:scale-95 ${
+                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition-all duration-200 active:scale-95 ${
                   isSelected
                     ? "-translate-y-0.5 border-[#1A4D2E] bg-[#1A4D2E] text-white shadow-sm"
                     : "border-[#DCECE0] bg-[#F3FAF4] text-[#1A4D2E] hover:-translate-y-0.5 hover:border-[#1A4D2E] hover:bg-white hover:shadow-xs"
@@ -389,6 +406,15 @@ export default function Products({ products, onEnquireProduct }) {
                   <span className="h-1.5 w-1.5 rounded-full bg-[#D4962A]" />
                 )}
                 <span>{brand}</span>
+                <span
+                  className={`rounded-full px-1.5 py-0.5 text-[10px] ${
+                    isSelected
+                      ? "bg-white/20 text-white"
+                      : "bg-white text-[#1A4D2E]"
+                  }`}
+                >
+                  {count}
+                </span>
                 {isSelected && (
                   <span aria-hidden="true" className="text-[11px] opacity-85">
                     ×

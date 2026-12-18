@@ -21,7 +21,7 @@ export default function Home({ onNavigate, products = PRODUCTS }) {
   const trustHighlights = [
     {
       value: `${AUTHORIZED_BRANDS.length}+`,
-      label: "Authorized Brands",
+      label: "Authorized Brand Partners",
       sub: "Direct factory sourcing",
     },
     {
@@ -30,9 +30,9 @@ export default function Home({ onNavigate, products = PRODUCTS }) {
       sub: "100% Borer & termite proof",
     },
     {
-      value: "400+",
-      label: "Laminate Textures",
-      sub: "Gloss, matte & woodgrain",
+      value: `${products.length}+`,
+      label: "Hardware & Fitting Lines",
+      sub: "Architectural & furniture stock",
     },
     {
       value: "Same-Day",
@@ -44,6 +44,24 @@ export default function Home({ onNavigate, products = PRODUCTS }) {
   const featuredCategories = [
     {
       num: "01",
+      title: "Architectural & Bath Hardware",
+      desc: "Telescopic channels, hydraulic bed lifts, mortise locks, brass door kits, and SS bath fittings.",
+      badge: "Maskot Silver • Onyx • Hettich • Godrej",
+      icon: (
+        <svg
+          className="h-5 w-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.9"
+        >
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <polyline points="9 12 11 14 15 10" />
+        </svg>
+      ),
+    },
+    {
+      num: "02",
       title: "Plywood & Blockboards",
       desc: "BWP Marine IS:710, MR Commercial IS:303, and calibrated hardwood boards built for zero-warp strength.",
       badge: "CenturyPly & More",
@@ -62,7 +80,7 @@ export default function Home({ onNavigate, products = PRODUCTS }) {
       ),
     },
     {
-      num: "02",
+      num: "03",
       title: "Decorative Laminates",
       desc: "High-gloss, matte, suede, and anti-fingerprint 1mm & 1.25mm sheets in 400+ modern textures.",
       badge: "Merino • Royale Touche • Virgo",
@@ -81,7 +99,7 @@ export default function Home({ onNavigate, products = PRODUCTS }) {
       ),
     },
     {
-      num: "03",
+      num: "04",
       title: "Flush Doors & MDF",
       desc: "Heavy-duty pine core flush doors and smooth CNC-grade plain & pre-laminated MDF boards.",
       badge: "30mm / 35mm Ready Stock",
@@ -95,24 +113,6 @@ export default function Home({ onNavigate, products = PRODUCTS }) {
         >
           <path d="M5 3h14a1 1 0 0 1 1 1v17H4V4a1 1 0 0 1 1-1z" />
           <circle cx="16" cy="12" r="1" fill="currentColor" />
-        </svg>
-      ),
-    },
-    {
-      num: "04",
-      title: "Architectural & Bath Hardware",
-      desc: "Soft-close hydraulic hinges, mortise locks, SS 304 curtain rods, and chrome bath fittings.",
-      badge: "Hettich • Godrej • Europa",
-      icon: (
-        <svg
-          className="h-5 w-5"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.9"
-        >
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-          <polyline points="9 12 11 14 15 10" />
         </svg>
       ),
     },
@@ -259,7 +259,11 @@ export default function Home({ onNavigate, products = PRODUCTS }) {
               className="group relative z-10 h-[265px] w-[265px] overflow-hidden rounded-full border-[10px] border-white bg-[#D7E8DC] shadow-[0_28px_65px_-15px_rgba(26,77,46,0.28)] transition-transform duration-200 ease-out sm:h-[345px] sm:w-[345px]"
             >
               <img
-                src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=85"
+                src="products/home.png"
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = "/products/brass-door-kit.png";
+                }}
                 alt="Luxury Wood & Laminate Interior"
                 className="h-full w-full rounded-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
@@ -340,7 +344,7 @@ export default function Home({ onNavigate, products = PRODUCTS }) {
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="overflow-hidden rounded-3xl border border-[#DCECE0] bg-white/95 py-6 shadow-2xs backdrop-blur-xs">
           <p className="mb-3.5 text-center text-[10px] font-bold uppercase tracking-[0.25em] text-[#D4962A]">
-            Authorized Dealers For Leading Brands
+            Authorized Brand Partners
           </p>
           <div className="relative flex overflow-hidden">
             <div className="animate-marquee gap-4">

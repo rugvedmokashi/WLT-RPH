@@ -22,7 +22,7 @@ export default function About({ onNavigate }) {
     {
       num: "01",
       title: "100% Genuine Branded Stock",
-      desc: "Every plywood sheet, laminate, adhesive, and lock system is sourced directly from authorized brand distributors with full manufacturer warranty.",
+      desc: "Every plywood sheet, laminate, adhesive, and hardware fitting is sourced directly from authorized brand partners with full manufacturer warranty.",
     },
     {
       num: "02",
@@ -103,8 +103,9 @@ export default function About({ onNavigate }) {
             <strong className="font-semibold text-[#1A4D2E]">
               IS:710 BWP marine plywood
             </strong>{" "}
-            and flush doors to German soft-close fittings, curtain rods, and bath
-            accessories, we bring every interior essential under one roof.
+            and flush doors to telescopic drawer channels, hydraulic bed systems,
+            mortise handles, and bath accessories, we bring every interior
+            essential under one roof.
           </p>
 
           {/* Luxury CTA Buttons Matching Home.jsx */}
@@ -179,7 +180,11 @@ export default function About({ onNavigate }) {
             className="group relative z-10 h-[290px] w-[235px] overflow-hidden rounded-t-full rounded-b-[2.4rem] border-[10px] border-white bg-[#D7E8DC] shadow-[0_28px_65px_-15px_rgba(26,77,46,0.26)] transition-transform duration-200 ease-out sm:h-[370px] sm:w-[295px]"
           >
             <img
-              src="https://images.unsplash.com/photo-1516455590571-18256e5bb9ff?auto=format&fit=crop&w=900&q=85"
+              src="products/About.png"
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = "/products/mortise-handles.png";
+              }}
               alt="Stacked Marine Plywood & Hardwood Sheets"
               className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
@@ -231,7 +236,10 @@ export default function About({ onNavigate }) {
           ========================================================= */}
       <section className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {[
-          { value: `${AUTHORIZED_BRANDS.length}+`, label: "Authorized Brands" },
+          {
+            value: `${AUTHORIZED_BRANDS.length}+`,
+            label: "Authorized Brand Partners",
+          },
           { value: "400+", label: "Laminate Finishes" },
           { value: "100%", label: "ISI Certified Plywood" },
           { value: "7 Days", label: "Showroom Support" },
